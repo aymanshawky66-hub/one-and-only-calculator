@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة القيمة الحقيقية مقابل السعر | ONE &amp; ONLY</title>
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-light: #1a3663;
+      --gold: #c9a24b;
+      --gold-soft: #f7f1e3;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #0f766e;
+      --green-bg: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .oo-calc-wrapper {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 16px;
+    }
+
+    .oo-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .oo-badge {
+      display: inline-block;
+      background: rgba(201, 162, 75, 0.2);
+      color: #f5d98e;
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .oo-header h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .oo-header p {
+      margin: 0;
+      color: #dbe3f0;
+      font-size: 15px;
+      max-width: 680px;
+      margin-inline: auto;
+    }
+
+    .oo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .oo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .oo-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 35, 66, 0.05);
+    }
+
+    .oo-section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .oo-cats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .oo-cat-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .oo-cat-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .oo-cat-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .oo-field {
+      margin-bottom: 14px;
+    }
+
+    .oo-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .oo-field select,
+    .oo-field input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .oo-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+    }
+
+    .oo-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .oo-quality-note {
+      background: var(--gold-soft);
+      border-right: 4px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #4b3d1c;
+      margin-top: 8px;
+    }
+
+    .oo-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .oo-kpi {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .oo-kpi.highlight {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .oo-kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .oo-kpi.highlight .oo-kpi-label {
+      color: #cbd5e1;
+    }
+
+    .oo-kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .oo-kpi.highlight .oo-kpi-val {
+      color: #f5d98e;
+    }
+
+    .oo-saving-box {
+      background: var(--green-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--green);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .oo-saving-box strong {
+      display: block;
+      font-size: 22px;
+      margin-top: 2px;
+    }
+
+    .oo-bars {
+      margin-top: 14px;
+    }
+
+    .oo-bar-item {
+      margin-bottom: 12px;
+    }
+
+    .oo-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .oo-bar-track {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .oo-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .oo-bar-fill.oo {
+      background: var(--navy);
+    }
+
+    .oo-bar-fill.comp {
+      background: #9ca3af;
+    }
+
+    .oo-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .oo-compare-table th,
+    .oo-compare-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .oo-compare-table th {
+      color: var(--navy);
+      background: #f9fafb;
+    }
+
+    .oo-how {
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .oo-how strong {
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+  <div class="oo-calc-wrapper">
+    <div class="oo-header">
+      <div class="oo-badge">ONE &amp; ONLY</div>
+      <h1>حاسبة القيمة الحقيقية مقابل السعر</h1>
+      <p>قارن بين استثمارك في قطن مصر الفاخر والتقفيل المتقن من One &amp; Only وبين القطع الأقل جودة التي تتلف سريعاً وتحتاج للاستبدال المتكرر.</p>
+    </div>
+
+    <div class="oo-grid">
+      <!-- المدخلات -->
+      <div class="oo-card">
+        <h2 class="oo-section-title">1. اختر الفئة وتفاصيل القطعة</h2>
+
+        <div class="oo-cats" id="catButtons">
+          <button type="button" class="oo-cat-btn active" data-cat="women">حريمي</button>
+          <button type="button" class="oo-cat-btn" data-cat="men">رجالي</button>
+          <button type="button" class="oo-cat-btn" data-cat="kids">أطفال</button>
+        </div>
+
+        <div class="oo-field">
+          <label for="itemType">نوع القطعة</label>
+          <select id="itemType"></select>
+        </div>
+
+        <div class="oo-row-2">
+          <div class="oo-field">
+            <label for="ooPrice">سعر قطعة One &amp; Only (ج.م)</label>
+            <input type="number" id="ooPrice" min="50" step="10" value="550" />
+          </div>
+          <div class="oo-field">
+            <label for="compPrice">سعر البديل الأقل جودة (ج.م)</label>
+            <input type="number" id="compPrice" min="50" step="10" value="380" />
+          </div>
+        </div>
+
+        <div class="oo-field">
+          <label for="wearsRange">
+            <span>عدد مرات اللبس المتوقعة خلال الموسم/العام</span>
+            <span id="wearsLabel">60 مرة</span>
+          </label>
+          <input type="range" id="wearsRange" min="15" max="150" step="5" value="60" />
+        </div>
+
+        <div class="oo-field">
+          <label for="compLife">عمر البديل الأقل جودة قبل التمدد أو البهتان (مرة لبس)</label>
+          <input type="number" id="compLife" min="5" max="100" step="5" value="20" />
+        </div>
+
+        <div class="oo-quality-note" id="catNote">
+          <strong>ميزة فئة الحريمي:</strong> قطن مصري ناعم يحافظ على انسيابية القصة وثبات اللون بعد الغسيل المتكرر.
+        </div>
+      </div>
+
+      <!-- النتائج -->
+      <div class="oo-card">
+        <h2 class="oo-section-title">2. نتيجة القيمة والتوفير الفعلي</h2>
+
+        <div class="oo-kpis">
+          <div class="oo-kpi highlight">
+            <div class="oo-kpi-label">تكلفة اللبسة الواحدة (One &amp; Only)</div>
+            <div class="oo-kpi-val" id="ooCostPerWear">9.2 ج.م</div>
+          </div>
+          <div class="oo-kpi">
+            <div class="oo-kpi-label">تكلفة اللبسة الواحدة (البديل العادي)</div>
+            <div class="oo-kpi-val" id="compCostPerWear">19.0 ج.م</div>
+          </div>
+        </div>
+
+        <div class="oo-saving-box" id="savingBox">
+          <span>صافي التوفير الفعلي مع جودة One &amp; Only</span>
+          <strong id="netSaving">590 ج.م</strong>
+          <small id="replacementNote">البديل العادي يحتاج للشراء 3 مرات لتغطية نفس عدد مرات اللبس.</small>
+        </div>
+
+        <div class="oo-bars">
+          <div class="oo-bar-item">
+            <div class="oo-bar-head">
+              <span>إجمالي ما تدفعه مع One &amp; Only</span>
+              <span id="ooTotalText">550 ج.م</span>
+            </div>
+            <div class="oo-bar-track">
+              <div class="oo-bar-fill oo" id="ooBar" style="width: 48%;"></div>
+            </div>
+          </div>
+
+          <div class="oo-bar-item">
+            <div class="oo-bar-head">
+              <span>إجمالي تكلفة البدائل المتكررة</span>
+              <span id="compTotalText">1,140 ج.م</span>
+            </div>
+            <div class="oo-bar-track">
+              <div class="oo-bar-fill comp" id="compBar" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <table class="oo-compare-table">
+          <thead>
+            <tr>
+              <th>معيار المقارنة</th>
+              <th>One &amp; Only</th>
+              <th>البدائل العادية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>نوع الخامة</td>
+              <td>قطن مصري عالي الجودة</td>
+              <td>خامات مخلوطة أو خفيفة</td>
+            </tr>
+            <tr>
+              <td>دقة التقفيل</td>
+              <td>خياطة متينة وثبات مقاس</td>
+              <td>تمدد أو تفكك مع الغسيل</td>
+            </tr>
+            <tr>
+              <td>مرات الشراء المطلوبة</td>
+              <td id="ooBuyCount">قطعة واحدة</td>
+              <td id="compBuyCount">3 قطع</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="oo-how">
+      <strong>كيف حسبناها؟</strong>
+      نقسم إجمالي التكلفة على عدد مرات اللبس الفعلية لحساب <strong>تكلفة اللبسة الواحدة</strong>. ونظراً لأن القطن المصري عالي الجودة والتقفيل المتقن يحافظان على شكل القطعة طوال فترة الاستخدام، بينما تتأثر القطع الأقل جودة بالغسيل المتكرر، فإن احتساب تكلفة الاستبدال يوضح القيمة الاقتصادية الحقيقية لما تدفعه.
+    </div>
+  </div>
+
+  <script>
+    const catalogData = {
+      women: {
+        note: "<strong>ميزة فئة الحريمي:</strong> قطن مصري ناعم يحافظ على انسيابية القصة وثبات اللون بعد الغسيل المتكرر.",
+        items: [
+          { name: "بيجاما قطن حريمي", ooPrice: 650, compPrice: 420, wears: 70, compLife: 20 },
+          { name: "تيشيرت / توب قطن", ooPrice: 420, compPrice: 280, wears: 60, compLife: 20 },
+          { name: "هودي / سويت شيرت", ooPrice: 750, compPrice: 500, wears: 65, compLife: 25 }
+        ]
+      },
+      men: {
+        note: "<strong>ميزة فئة الرجالي:</strong> متانة عالية وثبات في الياقة والمقاس لتحمل الاستخدام اليومي المتكرر.",
+        items: [
+          { name: "تيشيرت قطن / بيكيه رجالي", ooPrice: 450, compPrice: 300, wears: 75, compLife: 25 },
+          { name: "هودي / سويت شيرت رجالي", ooPrice: 780, compPrice: 520, wears: 70, compLife: 25 },
+          { name: "طقم منزلي / بيجاما رجالي", ooPrice: 680, compPrice: 450, wears: 70, compLife: 20 }
+        ]
+      },
+      kids: {
+        note: "<strong>ميزة فئة الأطفال:</strong> قطن لطيف وآمن على بشرة الأطفال ويتحمل الغسيل المتكرر دون وبرة أو بهتان.",
+        items: [
+          { name: "تيشيرت قطن أطفال", ooPrice: 320, compPrice: 210, wears: 60, compLife: 15 },
+          { name: "طقم خروج / سويت شيرت أطفال", ooPrice: 520, compPrice: 350, wears: 60, compLife: 20 },
+          { name: "بيجاما قطن أطفال", ooPrice: 420, compPrice: 280, wears: 65, compLife: 20 }
+        ]
+      }
+    };
+
+    let currentCat = "women";
+
+    const catButtons = document.querySelectorAll(".oo-cat-btn");
+    const itemSelect = document.getElementById("itemType");
+    const ooPriceInput = document.getElementById("ooPrice");
+    const compPriceInput = document.getElementById("compPrice");
+    const wearsRange = document.getElementById("wearsRange");
+    const wearsLabel = document.getElementById("wearsLabel");
+    const compLifeInput = document.getElementById("compLife");
+    const catNote = document.getElementById("catNote");
+
+    function populateItems(cat) {
+      const data = catalogData[cat];
+      catNote.innerHTML = data.note;
+      itemSelect.innerHTML = "";
+      data.items.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = item.name;
+        itemSelect.appendChild(opt);
+      });
+      applyItemDefaults(0);
+    }
+
+    function applyItemDefaults(index) {
+      const item = catalogData[currentCat].items[index];
+      ooPriceInput.value = item.ooPrice;
+      compPriceInput.value = item.compPrice;
+      wearsRange.value = item.wears;
+      compLifeInput.value = item.compLife;
+      calculate();
+    }
+
+    function calculate() {
+      const ooPrice = Math.max(1, Number(ooPriceInput.value) || 0);
+      const compPrice = Math.max(1, Number(compPriceInput.value) || 0);
+      const wears = Math.max(1, Number(wearsRange.value) || 1);
+      const compLife = Math.max(1, Number(compLifeInput.value) || 1);
+
+      wearsLabel.textContent = wears + " مرة";
+
+      const replacements = Math.max(1, Math.ceil(wears / compLife));
+      const ooTotal = ooPrice;
+      const compTotal = compPrice * replacements;
+
+      const ooPerWear = ooTotal / wears;
+      const compPerWear = compTotal / wears;
+      const saving = compTotal - ooTotal;
+
+      document.getElementById("ooCostPerWear").textContent = ooPerWear.toFixed(1) + " ج.م";
+      document.getElementById("compCostPerWear").textContent = compPerWear.toFixed(1) + " ج.م";
+
+      document.getElementById("ooTotalText").textContent = ooTotal.toLocaleString("ar-EG") + " ج.م";
+      document.getElementById("compTotalText").textContent = compTotal.toLocaleString("ar-EG") + " ج.م";
+
+      document.getElementById("compBuyCount").textContent = replacements === 1 ? "قطعة واحدة" : replacements + " قطع";
+
+      const maxTotal = Math.max(ooTotal, compTotal, 1);
+      document.getElementById("ooBar").style.width = Math.round((ooTotal / maxTotal) * 100) + "%";
+      document.getElementById("compBar").style.width = Math.round((compTotal / maxTotal) * 100) + "%";
+
+      const savingBox = document.getElementById("savingBox");
+      const netSavingEl = document.getElementById("netSaving");
+      const repNoteEl = document.getElementById("replacementNote");
+
+      if (saving > 0) {
+        savingBox.style.background = "#ecfdf5";
+        savingBox.style.borderColor = "#a7f3d0";
+        savingBox.style.color = "#0f766e";
+        netSavingEl.textContent = saving.toLocaleString("ar-EG") + " ج.م توفير فعلي";
+        repNoteEl.textContent = `البديل العادي يحتاج للشراء ${replacements} مرات لتغطية ${wears} مرة لبس.`;
+      } else {
+        savingBox.style.background = "#f7f1e3";
+        savingBox.style.borderColor = "#e5d3a3";
+        savingBox.style.color = "#6b531c";
+        netSavingEl.textContent = "جودة أعلى وعمر أطول";
+        repNoteEl.textContent = "تستمتع بخامة قطن مصري وتقفيل متقن طوال فترة الاستخدام دون بهتان أو تمدد.";
+      }
+    }
+
+    catButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        populateItems(currentCat);
+      });
+    });
+
+    itemSelect.addEventListener("change", (e) => applyItemDefaults(Number(e.target.value)));
+    [ooPriceInput, compPriceInput, wearsRange, compLifeInput].forEach(el => {
+      el.addEventListener("input", calculate);
+    });
+
+    populateItems(currentCat);
+  </script>
+</body>
+</html>
